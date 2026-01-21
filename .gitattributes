@@ -1,0 +1,20 @@
+# .gitattributes
+
+#1. Default automatic behavior for end of lines
+* text=auto eol=lf
+
+#2. Specific Windows files must maintain CRLF
+*.{cmd,[cC][mM][d]} text eol=crlf
+*.{bat,[bB][aT][t]} text eol=crlf
+
+#3. Force shell scripts to always be LF (so they work in Docker/Linux/Mac)
+*.sh text eol=lf
+
+#4. Define binary files (so Git doesn't try to fix them or do text diffs)
+*.{ico,png,jpg,jpeg,gif,webp,svg} binary
+*.{jar,war,ear,apk,ipa,xccheckout} binary
+
+#5. Ignore files generated in repo statistics and diffs
+package-lock.json linguist-generated
+yarn.lock linguist-generated
+pnpm-lock.yaml linguist-generated
