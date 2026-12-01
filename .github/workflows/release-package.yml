@@ -5,15 +5,31 @@ on:
         types: [created]
 
 jobs:
+    acquire:
+        uses: Webel-Technologies/webel_internal_actions_runner_automation/.github/workflows/acquire.yml@v2
+        with:
+            fallback: ubuntu-latest
+            slot: build
+            strategy: 'auto'
+            rerunnable: true
+        permissions:
+            id-token: write
+            contents: none
+
     build:
-        runs-on: ubuntu-latest
+        needs: acquire
+        if: needs.acquire.result == 'success'
+        runs-on: ${{ (needs.acquire.outputs.mode == 'webel' && fromJSON(format('["self-hosted","macOS","ARM64","webel-r1-{0}-{1}-{2}-build"]', github.repository_id, github.run_id, github.run_attempt))) || (needs.acquire.outputs.mode == 'hosted' && fromJSON(needs.acquire.outputs['runs-on'])) }}
+        permissions:
+            contents: read
         steps:
-            - uses: actions/checkout@v2
-            - uses: actions/setup-node@v2
+            - uses: actions/checkout@v4
+            - uses: actions/setup-node@v4
               with:
-                  node-version: 12
+                  node-version: 24
             - run: npm ci
             - run: npm test
+            - run: npm pack --dry-run
 
     publish-gpr:
         needs: build
@@ -22,10 +38,10 @@ jobs:
             packages: write
             contents: read
         steps:
-            - uses: actions/checkout@v2
-            - uses: actions/setup-node@v2
+            - uses: actions/checkout@v4
+            - uses: actions/setup-node@v4
               with:
-                  node-version: 12
+                  node-version: 24
                   registry-url: https://npm.pkg.github.com/
             - run: npm ci
             - run: npm publish

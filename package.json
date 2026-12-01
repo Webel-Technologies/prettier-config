@@ -3,5 +3,11 @@
     "version": "1.1.0",
     "description": "Webel Prettier config",
     "main": "index.json",
-    "repository": "git@github.com:Webel-Technologies/prettier-config.git"
+    "repository": "git@github.com:Webel-Technologies/prettier-config.git",
+    "scripts": {
+        "test": "node --test test/*.test.mjs"
+    },
+    "devDependencies": {
+        "prettier": "3.10.1"
+    }
 }
