@@ -5,6 +5,10 @@
     "main": "index.json",
     "repository": "git@github.com:Webel-Technologies/prettier-config.git",
     "scripts": {
-        "test": "node --test"
+        "test": "node --test test/*.test.mjs",
+        "format": "prettier --check ."
+    },
+    "devDependencies": {
+        "prettier": "3.10.1"
     }
 }
