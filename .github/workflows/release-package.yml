@@ -5,21 +5,8 @@ on:
         types: [created]
 
 jobs:
-    acquire:
-        uses: Webel-Technologies/webel_internal_actions_runner_automation/.github/workflows/acquire.yml@v2
-        with:
-            fallback: ubuntu-latest
-            slot: build
-            strategy: 'auto'
-            rerunnable: true
-        permissions:
-            id-token: write
-            contents: none
-
     build:
-        needs: acquire
-        if: needs.acquire.result == 'success'
-        runs-on: ${{ (needs.acquire.outputs.mode == 'webel' && fromJSON(format('["self-hosted","macOS","ARM64","webel-r1-{0}-{1}-{2}-build"]', github.repository_id, github.run_id, github.run_attempt))) || (needs.acquire.outputs.mode == 'hosted' && fromJSON(needs.acquire.outputs['runs-on'])) }}
+        runs-on: ubuntu-latest
         permissions:
             contents: read
         steps:
